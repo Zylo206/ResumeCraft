@@ -21,6 +21,7 @@ interface ModuleSidebarProps {
 
 export const DEFAULT_MODULE_TYPE_ORDER: ModuleType[] = [
   'basic_info',
+  'personal_summary',
   'education',
   'internship',
   'work_experience',

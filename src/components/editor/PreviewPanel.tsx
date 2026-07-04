@@ -10,6 +10,7 @@ import {
   normalizeEducationContent,
   normalizeInternshipContent,
   normalizePaperContent,
+  normalizePersonalSummaryContent,
   normalizeProjectContent,
   normalizeResearchContent,
   normalizeSkillContent,
@@ -846,6 +847,16 @@ function ModulePreviewSection({
           </div>
         )
       }
+      case 'personal_summary': {
+        const content = normalizePersonalSummaryContent(module.content)
+        return content.summary ? (
+          <div className="mb-4">
+            <p className="text-sm leading-6 text-gray-600 whitespace-pre-wrap">
+              {content.summary}
+            </p>
+          </div>
+        ) : null
+      }
       case 'internship': {
         return <div>{internshipModules.map(renderInternshipEntry)}</div>
       }
@@ -969,6 +980,11 @@ function ModulePreviewSection({
     }
   }
 
+  const renderedContent = renderContent()
+  if (!renderedContent) {
+    return null
+  }
+
   return (
     <motion.section
       layout
@@ -997,7 +1013,7 @@ function ModulePreviewSection({
             <h2 className="text-base font-semibold text-primary-900">{label}</h2>
           </div>
         </div>
-        {renderContent()}
+        {renderedContent}
       </div>
     </motion.section>
   )

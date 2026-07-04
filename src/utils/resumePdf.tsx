@@ -20,6 +20,7 @@ import {
   normalizeInternshipContent,
   normalizeJobIntentionContent,
   normalizePaperContent,
+  normalizePersonalSummaryContent,
   normalizeProjectContent,
   normalizeResearchContent,
   normalizeSkillContent,
@@ -882,6 +883,12 @@ function estimateContinuousPageHeight(modules: ResumeModule[]) {
       continue
     }
 
+    if (module.moduleType === 'personal_summary') {
+      const content = normalizePersonalSummaryContent(module.content)
+      textVolume += textLengthForPage([content.summary])
+      continue
+    }
+
     if (module.moduleType === 'education') {
       const content = normalizeEducationContent(module.content)
       textVolume += textLengthForPage([content.school, content.department, content.major, content.degree])
@@ -1023,6 +1030,20 @@ function renderWrappedLabeledText(
   return (
     <View style={styles.wrappedTextRow}>
       <Text style={styles.label}>{label}</Text>
+      {tokenizeMixedText(value).map((token, index) => (
+        <Text key={`${keyPrefix}-${index}`}>{token}</Text>
+      ))}
+    </View>
+  )
+}
+
+function renderWrappedPlainText(
+  styles: ReturnType<typeof createResumePdfStyles>,
+  value: string,
+  keyPrefix: string
+) {
+  return (
+    <View style={styles.wrappedTextRow}>
       {tokenizeMixedText(value).map((token, index) => (
         <Text key={`${keyPrefix}-${index}`}>{token}</Text>
       ))}
@@ -1482,6 +1503,20 @@ function ResumePdfDocument({
             case 'basic_info':
             case 'education':
               return null
+            case 'personal_summary': {
+              const content = normalizePersonalSummaryContent(module.content)
+              if (!content.summary) {
+                return null
+              }
+              return (
+                <View key={module.id} style={sectionStyle}>
+                  <Text style={sectionTitleStyle}>{getModuleDisplayLabel('personal_summary', null, language)}</Text>
+                  <View style={styles.paragraph}>
+                    {renderWrappedPlainText(styles, content.summary, `personal-summary-${module.id}`)}
+                  </View>
+                </View>
+              )
+            }
             case 'internship': {
               if (module.id !== firstInternshipModuleId) {
                 return null

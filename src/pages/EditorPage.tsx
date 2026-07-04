@@ -9,6 +9,7 @@ import { ChromePreviewFrame } from '../components/editor/ChromePreviewFrame'
 import { AiOptimizePanel } from '../components/analysis/AiOptimizePanel'
 import { ResumeAnalysis } from '../components/analysis/ResumeAnalysis'
 import { BasicInfoForm } from '../components/modules/BasicInfoForm'
+import { PersonalSummaryForm } from '../components/modules/PersonalSummaryForm'
 import { EducationForm } from '../components/modules/EducationForm'
 import { InternshipForm } from '../components/modules/InternshipForm'
 import { WorkExperienceForm } from '../components/modules/WorkExperienceForm'
@@ -487,6 +488,7 @@ export default function EditorPage() {
     const props = { resumeId, moduleId, initialContent: mergedBasicInfoContent }
     switch (activeModuleType) {
       case 'basic_info': return <BasicInfoForm {...props} language={resumeLanguage} />
+      case 'personal_summary': return <PersonalSummaryForm {...props} />
       case 'education': return <EducationForm {...props} />
       case 'internship': return <InternshipForm {...props} />
       case 'work_experience': return <WorkExperienceForm {...props} />
@@ -766,6 +768,7 @@ function getDefaultContentMap(): Record<ModuleType, Record<string, unknown>> {
       photo: '', photoBorder: false, hometown: '', blog: '', github: '', leetcode: '', workYears: '',
       summary: '',
     },
+    personal_summary: { summary: '' },
     education: {
       school: '', schoolLogo: '', department: '', major: '', degree: '',
       startDate: '', endDate: '', is985: false, is211: false, isDoubleFirst: false,

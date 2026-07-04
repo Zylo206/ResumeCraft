@@ -5,6 +5,7 @@ import type {
   InternshipContent,
   JobIntentionContent,
   PaperContent,
+  PersonalSummaryContent,
   ProjectContent,
   ResearchContent,
   SkillContent,
@@ -113,6 +114,14 @@ export function normalizeBasicInfoContent(content: Record<string, unknown>): Bas
     github: toStringValue(record.github),
     leetcode: toStringValue(record.leetcode),
     workYears: toStringValue(record.workYears),
+    summary: toStringValue(record.summary),
+  }
+}
+
+export function normalizePersonalSummaryContent(content: Record<string, unknown>): PersonalSummaryContent {
+  const record = asRecord(content)
+
+  return {
     summary: toStringValue(record.summary),
   }
 }

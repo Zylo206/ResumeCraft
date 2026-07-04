@@ -5,6 +5,7 @@ import { normalizeBasicInfoContent } from './moduleContent'
 
 const EN_MODULE_LABELS: Record<string, string> = {
   basic_info: 'Basic Information',
+  personal_summary: 'Summary',
   education: 'Education',
   internship: 'Internship Experience',
   work_experience: 'Work Experience',
