@@ -72,29 +72,31 @@ public class AiServiceImpl implements AiService {
             2. 建议必须具体、可执行，避免空话。
             3. 优先指出真正影响投递效果的问题，比如邮箱错误、量化成果不足、表达不够聚焦。
             """;
-    private static final Map<String, String> MODULE_LABELS = Map.of(
-            "basic_info", "基本信息",
-            "education", "教育背景",
-            "internship", "实习经历",
-            "work_experience", "工作经历",
-            "project", "项目经历",
-            "skill", "专业技能",
-            "paper", "论文期刊",
-            "research", "科研经历",
-            "award", "获奖情况",
-            "job_intention", "求职意向"
+    private static final Map<String, String> MODULE_LABELS = Map.ofEntries(
+            Map.entry("basic_info", "基本信息"),
+            Map.entry("personal_summary", "个人总结"),
+            Map.entry("education", "教育背景"),
+            Map.entry("internship", "实习经历"),
+            Map.entry("work_experience", "工作经历"),
+            Map.entry("project", "项目经历"),
+            Map.entry("skill", "专业技能"),
+            Map.entry("paper", "论文期刊"),
+            Map.entry("research", "科研经历"),
+            Map.entry("award", "获奖情况"),
+            Map.entry("job_intention", "求职意向")
     );
-    private static final Map<String, String> EN_MODULE_LABELS = Map.of(
-            "basic_info", "Basic Information",
-            "education", "Education",
-            "internship", "Internship Experience",
-            "work_experience", "Work Experience",
-            "project", "Project Experience",
-            "skill", "Skills",
-            "paper", "Publications",
-            "research", "Research Experience",
-            "award", "Awards",
-            "job_intention", "Career Objective"
+    private static final Map<String, String> EN_MODULE_LABELS = Map.ofEntries(
+            Map.entry("basic_info", "Basic Information"),
+            Map.entry("personal_summary", "Summary"),
+            Map.entry("education", "Education"),
+            Map.entry("internship", "Internship Experience"),
+            Map.entry("work_experience", "Work Experience"),
+            Map.entry("project", "Project Experience"),
+            Map.entry("skill", "Skills"),
+            Map.entry("paper", "Publications"),
+            Map.entry("research", "Research Experience"),
+            Map.entry("award", "Awards"),
+            Map.entry("job_intention", "Career Objective")
     );
     private static final String ENGLISH_RESUME_SYSTEM_PROMPT = """
             You are a professional English resume writer for technical roles. Rewrite the following resume module JSON content in formal, concise, ATS-friendly English. Use strong action verbs (Designed, Developed, Implemented, Optimized, Integrated, Built, Led, Improved), emphasize technical stack, responsibilities, measurable outcomes, and business value where possible. Avoid casual wording, literal translation from Chinese, first-person pronouns (I, me, my, we), and exaggerated claims. Preserve all factual information and do not invent experience, metrics, awards, or company names.

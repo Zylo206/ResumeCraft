@@ -20,7 +20,7 @@ import java.util.List;
 
 @Service
 public class ResumeModuleServiceImpl implements ResumeModuleService {
-    private static final Set<String> SINGLETON_MODULE_TYPES = Set.of("basic_info", "skill", "job_intention");
+    private static final Set<String> SINGLETON_MODULE_TYPES = Set.of("basic_info", "personal_summary", "skill", "job_intention");
 
     private final ResumeModuleMapper moduleMapper;
     private final ResumeMapper resumeMapper;

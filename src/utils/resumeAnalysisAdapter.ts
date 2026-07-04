@@ -4,6 +4,7 @@ import {
   normalizeBasicInfoContent,
   normalizeEducationContent,
   normalizeInternshipContent,
+  normalizePersonalSummaryContent,
   normalizeProjectContent,
   normalizeResearchContent,
   normalizeSkillContent,
@@ -44,6 +45,10 @@ export function buildAnalysisResume(modules: ResumeModule[]): Resume {
   const basicInfoContent = basicInfoModule
     ? normalizeBasicInfoContent(basicInfoModule.content)
     : normalizeBasicInfoContent({})
+  const personalSummaryModule = modules.find((module) => module.moduleType === 'personal_summary')
+  const personalSummaryContent = personalSummaryModule
+    ? normalizePersonalSummaryContent(personalSummaryModule.content)
+    : normalizePersonalSummaryContent({})
 
   const educations = modules
     .filter((module) => module.moduleType === 'education')
@@ -118,7 +123,7 @@ export function buildAnalysisResume(modules: ResumeModule[]): Resume {
       location: basicInfoContent.hometown,
       photo: basicInfoContent.photo,
       photoBorder: basicInfoContent.photoBorder,
-      summary: basicInfoContent.summary,
+      summary: personalSummaryContent.summary || basicInfoContent.summary,
     },
     educations,
     skills: [...new Set(skills)],

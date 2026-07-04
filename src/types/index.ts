@@ -88,10 +88,15 @@ export interface JobIntentionContent {
   expectedEntryDate: string
 }
 
+export interface PersonalSummaryContent {
+  summary: string
+}
+
 // ==================== Module Type Union ====================
 
 export type ModuleType =
   | 'basic_info'
+  | 'personal_summary'
   | 'education'
   | 'internship'
   | 'work_experience'
@@ -104,6 +109,7 @@ export type ModuleType =
 
 export const MODULE_LABELS: Record<ModuleType, string> = {
   basic_info: '基本信息',
+  personal_summary: '个人总结',
   education: '教育背景',
   internship: '实习经历',
   work_experience: '工作经历',
@@ -117,6 +123,7 @@ export const MODULE_LABELS: Record<ModuleType, string> = {
 
 export const MODULE_ICONS: Record<ModuleType, string> = {
   basic_info: '👤',
+  personal_summary: '📝',
   education: '🎓',
   internship: '💼',
   work_experience: '🏢',
@@ -132,6 +139,7 @@ export const MODULE_ICONS: Record<ModuleType, string> = {
 
 export type ModuleContentMap = {
   basic_info: BasicInfoContent
+  personal_summary: PersonalSummaryContent
   education: EducationContent
   internship: InternshipContent
   work_experience: InternshipContent
@@ -144,7 +152,7 @@ export type ModuleContentMap = {
 }
 
 // Singleton module types (only one per resume)
-export const SINGLETON_MODULES: ModuleType[] = ['basic_info', 'skill']
+export const SINGLETON_MODULES: ModuleType[] = ['basic_info', 'personal_summary', 'skill']
 
 // ==================== Legacy Analysis Types ====================
 
